@@ -146,3 +146,27 @@
   .sources-list a { display: grid; gap: 3px; }
   .sources-list a small { font-size: 9px; }
 }
+
+
+/* Near-edge mobile book: maximize readable page size while keeping a slim phone bezel. */
+@media (max-width: 767px) {
+  .book-stage {
+    width: calc(100vw - 12px);
+    height: 98svh;
+    min-height: 0;
+    margin-left: calc(50% - 50vw + 6px);
+    overflow: visible;
+  }
+  .book-stage > div:not(.book-halo) {
+    width: 100% !important;
+    height: 98svh !important;
+    max-width: none !important;
+  }
+  .book-halo { width: 100%; height: 96%; }
+  .reader-controls { margin-top: 2px; }
+  .reader-hint { margin-top: 5px; }
+}
+@media (max-width: 420px) {
+  .book-stage { height: 98svh; }
+  .book-stage > div:not(.book-halo) { height: 98svh !important; }
+}
