@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { LeafThrough, type LeafThroughHandle } from 'leafthrough/react';
-import { ArrowLeft, ArrowRight, BookOpen, Grid3X3, Info, Palette, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Grid3X3, Palette, Sparkles, X } from 'lucide-react';
 import { years, sources } from './data';
 
 const ink = '#282720';
@@ -100,7 +100,7 @@ export default function App() {
 
     <section className="reader">
       <div className="reader-top"><span><BookOpen size={14}/> ИНТЕРАКТИВНЫЙ АРХИВ</span><span className="counter">{String(Math.min(page+1,pages.length)).padStart(2,'0')} <b>/</b> {String(pages.length).padStart(2,'0')}</span></div>
-      <div className="book-stage"><div className="book-halo"/><LeafThrough ref={book} pages={pages} layout="auto" style={{height:'min(68vh, 760px)',width:'100%'}} onPageChange={(d:any)=>setPage(d.page)} label="Палитра десятилетия — журнал о цветах Pantone"/></div>
+      <div className="book-stage"><div className="book-halo"/><LeafThrough ref={book} pages={pages} layout="auto" style={{height:'min(84svh, 980px)',width:'100%'}} onPageChange={(d:any)=>setPage(d.page)} label="Палитра десятилетия — журнал о цветах Pantone"/></div>
       <div className="reader-controls">
         <button className="round-control" onClick={prev} aria-label="Предыдущая страница"><ArrowLeft size={18}/></button>
         <div className="progress-wrap"><div className="progress-track"><div className="progress-fill" style={{width:`${progress}%`}}/></div><span>{isCover?'ОБЛОЖКА':isBack?'ПОСЛЕСЛОВИЕ':activeYear.year+' · '+activeYear.mood.toUpperCase()}</span></div>
@@ -109,23 +109,6 @@ export default function App() {
       <p className="reader-hint">Листайте мышью, касанием или стрелками</p>
     </section>
 
-    {!isCover && !isBack && <section className="year-note">
-      <div><span className="eyebrow">ЗАМЕТКИ К ГОДУ</span><h2>{activeYear.year} <em>{activeYear.mood}</em></h2><p>{activeYear.story}</p><span className="note-index">PANTONE COLOR OF THE YEAR · {String(activeYear.year).slice(2)}</span></div>
-      <div className="swatch-list">{activeYear.colors.map(c=><div className="swatch" key={c.name}><span style={{background:c.hex}}/><div><b>{c.name}</b><small>{c.hex} · {c.note}</small></div></div>)}</div>
-    </section>}
-
-    <section className="palette-story">
-      <div className="section-heading"><div><span className="eyebrow">21 ГОД В ОДНОМ ВЗГЛЯДЕ</span><h2>Как менялся <em>цвет времени</em></h2></div><p>Каждый год — отдельный оттенок эпохи. Вместе они складываются в визуальную историю.</p></div>
-      <div className="timeline" aria-label="Палитра Pantone с 2006 по 2026 год">
-        {years.map(y=><button key={y.year} className="timeline-year" title={`${y.year}: ${y.colors.map(c=>c.name).join(' / ')}`} onClick={()=>{book.current?.goTo(years.findIndex(v=>v.year===y.year)+1);setPage(years.findIndex(v=>v.year===y.year)+1);window.scrollTo({top:0,behavior:'smooth'});}}>
-          <span className="timeline-swatch">{y.colors.map((c,i)=><i key={c.name} style={{background:c.hex,flex:1}}/>)}</span><small>{String(y.year).slice(2)}</small>
-        </button>)}
-      </div>
-      <div className="timeline-labels"><span>2006 · Sand Dollar</span><span>2026 · Cloud Dancer</span></div>
-      <div className="palette-foot"><span>{allColors.length} ОБРАЗЦА</span><span>21 ГОД</span><span>2 ДВОЙНЫХ ЦВЕТОВЫХ ДУЭТА</span></div>
-    </section>
-
-    <footer><div className="footer-left"><Info size={14}/> HEX-коды — экранные ориентиры, не замена физическим образцам Pantone.</div><div>ИСТОЧНИКИ — В КОНЦЕ СТРАНИЦЫ</div></footer>
     {showIndex && <div className="overlay" onClick={()=>setShowIndex(false)}><aside className="index-panel" onClick={e=>e.stopPropagation()}>
       <div className="panel-head"><div><span className="eyebrow">НАВИГАЦИЯ ПО ВЫПУСКУ</span><h2>Содержание</h2></div><button className="close" onClick={()=>setShowIndex(false)}><X/></button></div>
       <button className="index-item" onClick={()=>{book.current?.goTo(0);setPage(0);setShowIndex(false)}}><b>00</b><span>Обложка</span><small>Вступление</small></button>
