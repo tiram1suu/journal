@@ -72,7 +72,6 @@ function pageSvg(year: number, colors: {name:string;hex:string;note:string}[], m
       ${allColors.map((c,i)=>`<rect x="${72+(i%21)*36}" y="${700+Math.floor(i/21)*90}" width="32" height="180" fill="${c.hex}"/>`).join('')}
       <text x="72" y="990" font-family="Georgia,serif" font-size="30" fill="${ink}">Конец выпуска · 01 / 2026</text>`;
   } else {
-    const titleX = variant === 1 || variant === 3 ? 72 : 72;
     body = `
       ${art}
       <text x="72" y="365" font-family="Georgia,serif" font-size="126" fill="${ink}">${year}</text>
