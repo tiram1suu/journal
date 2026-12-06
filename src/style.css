@@ -26,3 +26,34 @@
   .book-stage { height: clamp(430px, 65svh, 620px); }
   .intro { padding-top: 32px; }
 }
+
+/* Phone-first reading frame: give the magazine the whole available viewport. */
+@media (max-width: 767px) {
+  .app-shell { padding-left: 4px; padding-right: 4px; }
+  .topbar { padding: 0 10px; }
+  .intro { padding: 22px 10px 12px; }
+  .intro h1 { margin: 10px 0 7px; font-size: clamp(36px, 9vw, 46px); }
+  .intro p { max-width: 340px; }
+  .intro-rule { margin-top: 12px; }
+  .reader { width: 100%; max-width: none; }
+  .reader-top { padding: 0 10px 5px; }
+  .book-stage {
+    width: 100vw;
+    max-width: none;
+    height: 86svh;
+    min-height: 0;
+    margin-left: calc(50% - 50vw);
+    padding: 0;
+    overflow: visible;
+  }
+  .book-stage > div:not(.book-halo) {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .book-halo { width: 100%; height: 90%; }
+  .reader-controls { max-width: 520px; margin: 4px 14px 0; }
+  .reader-hint { margin: 7px 0 0; }
+}
+@media (max-width: 420px) {
+  .book-stage { height: 88svh; }
+}
