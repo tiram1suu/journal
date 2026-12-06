@@ -16,15 +16,27 @@ function pageSvg(year: number, colors: {name:string;hex:string;note:string}[], m
   const cover = index === 0;
   const back = index === years.length + 1;
   const safe = escapeSvg;
-  const paletteStrip = allColors.map(c => c.hex).join(',');
-  const mini = allColors.map((c,i) => `<rect x="${72+i*31}" y="1090" width="27" height="13" rx="2" fill="${c.hex}"/>`).join('');
-  const chips = colors.map((c,i) => {
-    const x = colors.length === 1 ? 72 : 72 + i*382;
-    const w = colors.length === 1 ? 756 : 374;
-    return `<rect x="${x}" y="340" width="${w}" height="400" rx="4" fill="${c.hex}"/>
-      <text x="${x+24}" y="790" font-family="Arial,sans-serif" font-size="17" letter-spacing="2" fill="#77736b">${safe(c.name.toUpperCase())}</text>
-      <text x="${x+24}" y="826" font-family="Arial,sans-serif" font-size="20" fill="#38362f">${safe(c.hex.toUpperCase())}</text>`;
+  const primary = colors[0]?.hex ?? '#a47764';
+  const secondary = colors[1]?.hex ?? '#d9c9b7';
+  const isPair = colors.length > 1;
+  const colorCards = colors.map((c,i) => {
+    const x = isPair ? 72 + i*390 : 72;
+    const w = isPair ? 366 : 756;
+    return `<rect x="${x}" y="390" width="${w}" height="350" rx="3" fill="${c.hex}"/>
+      <text x="${x+22}" y="778" font-family="Arial,sans-serif" font-size="16" letter-spacing="2" fill="#77736b">${safe(c.name.toUpperCase())}</text>
+      <text x="${x+22}" y="812" font-family="Arial,sans-serif" font-size="20" fill="#38362f">${safe(c.hex.toUpperCase())}</text>`;
   }).join('');
+  const chips = colors.map((c,i)=>`<rect x="${72+i*150}" y="1050" width="130" height="22" rx="2" fill="${c.hex}"/>`).join('');
+  const art = `
+    <rect x="520" y="145" width="290" height="210" fill="${secondary}" opacity=".72"/>
+    <circle cx="650" cy="275" r="118" fill="${primary}" opacity=".92"/>
+    <path d="M75 345 C210 175 340 190 430 330 S650 465 825 300" fill="none" stroke="${primary}" stroke-width="24" opacity=".22"/>
+    <path d="M92 180 L420 180 L420 330 L92 330Z" fill="${primary}" opacity=".12"/>
+    <path d="M470 150 L790 150 L790 360 L470 360Z" fill="none" stroke="#282720" stroke-width="2" opacity=".28"/>
+    <circle cx="650" cy="275" r="72" fill="none" stroke="#f6f3ec" stroke-width="2" opacity=".7"/>
+    <path d="M120 320 L300 145 L470 320" fill="none" stroke="#282720" stroke-width="2" opacity=".38"/>
+    <path d="M520 360 L760 145" stroke="#f6f3ec" stroke-width="3" opacity=".65"/>
+    <text x="74" y="165" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="${muted}">COLOR STUDY  /  ${year}</text>`;
   let body = '';
   if (cover) {
     body = `
@@ -47,23 +59,26 @@ function pageSvg(year: number, colors: {name:string;hex:string;note:string}[], m
       ${allColors.map((c,i)=>`<rect x="${72+(i%21)*36}" y="${700+Math.floor(i/21)*90}" width="32" height="180" fill="${c.hex}"/>`).join('')}
       <text x="72" y="990" font-family="Georgia,serif" font-size="30" fill="${ink}">Конец выпуска · 01 / 2026</text>`;
   } else {
-    const col = colors[0];
     body = `
-      <text x="72" y="222" font-family="Georgia,serif" font-size="124" fill="${ink}">${year}</text>
-      <text x="78" y="270" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="${muted}">ЦВЕТ ГОДА  /  ${String(index).padStart(2,'0')}</text>
-      ${chips}
-      <text x="72" y="900" font-family="Georgia,serif" font-size="38" fill="${ink}">${safe(mood)}</text>
-      <text x="72" y="950" font-family="Arial,sans-serif" font-size="19" fill="#6f6a61">${safe(story.slice(0,88))}</text>
-      <text x="72" y="980" font-family="Arial,sans-serif" font-size="19" fill="#6f6a61">${safe(story.slice(88,176))}</text>
-      <path d="M72 1030H828" stroke="#d7d1c6" stroke-width="2"/>
-      ${mini}`;
+      ${art}
+      <text x="72" y="365" font-family="Georgia,serif" font-size="126" fill="${ink}">${year}</text>
+      <text x="78" y="385" font-family="Arial,sans-serif" font-size="16" letter-spacing="4" fill="${muted}">PANTONE COLOR OF THE YEAR</text>
+      ${colorCards}
+      <text x="72" y="890" font-family="Georgia,serif" font-size="42" fill="${ink}">${safe(mood)}</text>
+      <text x="72" y="944" font-family="Arial,sans-serif" font-size="20" fill="#6f6a61">${safe(story.slice(0,88))}</text>
+      <text x="72" y="976" font-family="Arial,sans-serif" font-size="20" fill="#6f6a61">${safe(story.slice(88,176))}</text>
+      <path d="M72 1015H828" stroke="#d7d1c6" stroke-width="2"/>
+      <text x="72" y="1045" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="${muted}">ОТТЕНОК ЭПОХИ  /  ${String(index).padStart(2,'0')}</text>
+      ${chips}`;
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
     <rect width="900" height="1200" fill="${paper}"/>
-    <text x="72" y="76" font-family="Arial,sans-serif" font-size="16" letter-spacing="4" fill="${muted}">P A L I T R A   /   ${cover?'SPECIAL EDITION':back?'ENDPAPER':'PANTONE COLOR ARCHIVE'}</text>
+    <path d="M0 0H900V1200H0Z" fill="url(#grain)" opacity=".035"/>
+    <defs><pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#282720"/><circle cx="13" cy="12" r=".7" fill="#282720"/></pattern></defs>
+    <text x="72" y="76" font-family="Arial,sans-serif" font-size="16" letter-spacing="4" fill="${muted}">P A L I T R A   /   ${cover?'SPECIAL EDITION':back?'ENDPAPER':'COLOR STORIES'}</text>
     <path d="M72 104H828" stroke="#d5d0c6" stroke-width="2"/>
     ${body}
-    <text x="828" y="1150" text-anchor="end" font-family="Arial,sans-serif" font-size="15" letter-spacing="2" fill="#aaa397">PALITRA  •  ${index+1}</text>
+    <text x="828" y="1150" text-anchor="end" font-family="Arial,sans-serif" font-size="15" letter-spacing="2" fill="#aaa397">PALITRA  /  ${index+1}</text>
   </svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
@@ -115,6 +130,6 @@ export default function App() {
       {years.map((y,i)=><button className="index-item" key={y.year} onClick={()=>{book.current?.goTo(i+1);setPage(i+1);setShowIndex(false)}}><b>{String(i+1).padStart(2,'0')}</b><span>{y.year} · {y.colors.map(c=>c.name).join(' / ')}</span><small>{y.mood}</small><i style={{background:y.colors[0].hex}}/></button>)}
       <button className="index-item" onClick={()=>{book.current?.goTo(years.length+1);setPage(years.length+1);setShowIndex(false)}}><b>22</b><span>Послесловие</span><small>Цвет как память времени</small></button>
     </aside></div>}
-    <section className="sources"><span>ИСТОЧНИКИ И ДАЛЬНЕЙШЕЕ ЧТЕНИЕ</span>{sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a>)}</section>
+    <section className="sources"><div className="sources-heading"><span className="sources-kicker">СПРАВОЧНЫЕ МАТЕРИАЛЫ</span><h2>Источники и чтение</h2><p>Материалы, использованные для подготовки цветового архива.</p></div><ol className="sources-list">{sources.map((s,i)=><li key={s.url}><span className="source-number">{String(i+1).padStart(2,'0')}</span><a href={s.url} target="_blank" rel="noreferrer"><span>{s.label}</span><small>{new URL(s.url).hostname.replace(/^www\./,'')}</small></a></li>)}</ol></section>
   </main>;
 }
