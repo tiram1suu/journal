@@ -27,16 +27,29 @@ function pageSvg(year: number, colors: {name:string;hex:string;note:string}[], m
       <text x="${x+22}" y="812" font-family="Arial,sans-serif" font-size="20" fill="#38362f">${safe(c.hex.toUpperCase())}</text>`;
   }).join('');
   const chips = colors.map((c,i)=>`<rect x="${72+i*150}" y="1050" width="130" height="22" rx="2" fill="${c.hex}"/>`).join('');
-  const art = `
-    <rect x="520" y="145" width="290" height="210" fill="${secondary}" opacity=".72"/>
-    <circle cx="650" cy="275" r="118" fill="${primary}" opacity=".92"/>
-    <path d="M75 345 C210 175 340 190 430 330 S650 465 825 300" fill="none" stroke="${primary}" stroke-width="24" opacity=".22"/>
-    <path d="M92 180 L420 180 L420 330 L92 330Z" fill="${primary}" opacity=".12"/>
-    <path d="M470 150 L790 150 L790 360 L470 360Z" fill="none" stroke="#282720" stroke-width="2" opacity=".28"/>
-    <circle cx="650" cy="275" r="72" fill="none" stroke="#f6f3ec" stroke-width="2" opacity=".7"/>
-    <path d="M120 320 L300 145 L470 320" fill="none" stroke="#282720" stroke-width="2" opacity=".38"/>
-    <path d="M520 360 L760 145" stroke="#f6f3ec" stroke-width="3" opacity=".65"/>
-    <text x="74" y="165" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="${muted}">COLOR STUDY  /  ${year}</text>`;
+  const variant = (index - 1 + 5) % 5;
+  const art = [
+    `<rect x="520" y="145" width="290" height="210" fill="${secondary}" opacity=".72"/>
+      <circle cx="650" cy="275" r="118" fill="${primary}"/>
+      <circle cx="650" cy="275" r="74" fill="none" stroke="#f6f3ec" stroke-width="2"/>
+      <path d="M75 345 C210 175 340 190 430 330 S650 465 825 300" fill="none" stroke="${primary}" stroke-width="24" opacity=".22"/>`,
+    `<rect x="72" y="145" width="756" height="210" fill="${primary}"/>
+      <path d="M72 320 L300 145 L520 355 L700 170 L828 285" fill="none" stroke="#f6f3ec" stroke-width="34" opacity=".72"/>
+      <circle cx="700" cy="250" r="92" fill="${secondary}" opacity=".9"/>
+      <path d="M95 175H430M95 205H340M95 235H280" stroke="#f6f3ec" stroke-width="5" opacity=".6"/>`,
+    `<circle cx="260" cy="250" r="150" fill="${primary}"/>
+      <circle cx="260" cy="250" r="108" fill="none" stroke="${secondary}" stroke-width="32"/>
+      <circle cx="260" cy="250" r="55" fill="${paper}"/>
+      <path d="M480 145H828V355H480Z" fill="${secondary}"/>
+      <path d="M515 180H790M515 220H760M515 260H730M515 300H700" stroke="${primary}" stroke-width="14" opacity=".72"/>`,
+    `<rect x="72" y="145" width="756" height="210" fill="${secondary}"/>
+      <path d="M72 355V270 Q170 90 270 270 T470 270 T670 270 T828 270 V355Z" fill="${primary}"/>
+      <path d="M72 310 Q170 130 270 310 T470 310 T670 310 T828 310" fill="none" stroke="#f6f3ec" stroke-width="5" opacity=".7"/>
+      <circle cx="690" cy="205" r="46" fill="${paper}" opacity=".88"/>`,
+    `<rect x="72" y="145" width="756" height="210" fill="${primary}"/>
+      ${Array.from({length:12},(_,i)=>`<rect x="${92+i*62}" y="${160+(i%3)*18}" width="42" height="${160-(i%3)*28}" fill="${i%2===0?secondary:paper}" opacity=".88"/>`).join('')}
+      <path d="M72 345H828" stroke="#f6f3ec" stroke-width="4" opacity=".75"/>`
+  ][variant];
   let body = '';
   if (cover) {
     body = `
@@ -59,6 +72,7 @@ function pageSvg(year: number, colors: {name:string;hex:string;note:string}[], m
       ${allColors.map((c,i)=>`<rect x="${72+(i%21)*36}" y="${700+Math.floor(i/21)*90}" width="32" height="180" fill="${c.hex}"/>`).join('')}
       <text x="72" y="990" font-family="Georgia,serif" font-size="30" fill="${ink}">Конец выпуска · 01 / 2026</text>`;
   } else {
+    const titleX = variant === 1 || variant === 3 ? 72 : 72;
     body = `
       ${art}
       <text x="72" y="365" font-family="Georgia,serif" font-size="126" fill="${ink}">${year}</text>
@@ -70,6 +84,7 @@ function pageSvg(year: number, colors: {name:string;hex:string;note:string}[], m
       <path d="M72 1015H828" stroke="#d7d1c6" stroke-width="2"/>
       <text x="72" y="1045" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="${muted}">ОТТЕНОК ЭПОХИ  /  ${String(index).padStart(2,'0')}</text>
       ${chips}`;
+
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
     <rect width="900" height="1200" fill="${paper}"/>
