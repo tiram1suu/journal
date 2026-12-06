@@ -100,7 +100,7 @@ export default function App() {
 
     <section className="reader">
       <div className="reader-top"><span><BookOpen size={14}/> ИНТЕРАКТИВНЫЙ АРХИВ</span><span className="counter">{String(Math.min(page+1,pages.length)).padStart(2,'0')} <b>/</b> {String(pages.length).padStart(2,'0')}</span></div>
-      <div className="book-stage"><div className="book-halo"/><LeafThrough ref={book} pages={pages} layout="auto" style={{height:'min(84svh, 980px)',width:'100%'}} onPageChange={(d:any)=>setPage(d.page)} label="Палитра десятилетия — журнал о цветах Pantone"/></div>
+      <div className="book-stage"><div className="book-halo"/><LeafThrough ref={book} pages={pages} layout="auto" style={{height:'94svh',width:'100%'}} onPageChange={(d:any)=>setPage(d.page)} label="Палитра десятилетия — журнал о цветах Pantone"/></div>
       <div className="reader-controls">
         <button className="round-control" onClick={prev} aria-label="Предыдущая страница"><ArrowLeft size={18}/></button>
         <div className="progress-wrap"><div className="progress-track"><div className="progress-fill" style={{width:`${progress}%`}}/></div><span>{isCover?'ОБЛОЖКА':isBack?'ПОСЛЕСЛОВИЕ':activeYear.year+' · '+activeYear.mood.toUpperCase()}</span></div>
